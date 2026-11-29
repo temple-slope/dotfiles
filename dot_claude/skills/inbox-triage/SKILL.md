@@ -1,6 +1,6 @@
 ---
 name: inbox-triage
-description: "Gmail: Show only important unread mail (Claude-judged) with clickable links, then mark all fetched unread as read."
+description: "Gmail: Show only important unread mail (Claude-judged) with clickable links, turn actionable ones into tickets in the todo repo (~/Documents/Development/todo), then mark all fetched unread as read."
 metadata:
   version: 0.22.5
   openclaw:
@@ -44,8 +44,27 @@ gws gmail +triage --labels
 
 1. Fetch unread mail with bodies (use `--format json` so Claude can read content for the importance judgment).
 2. Claude reads each message and selects the **important** ones (see "Importance judgment" below).
-3. Present only the important ones to the user as clickable Markdown links.
-4. Mark **all fetched unread messages** as read — not just the important ones. The point is to clear the inbox.
+3. Turn the important ones that need action into tickets (see "Ticket creation" below).
+4. Present the important ones to the user as clickable Markdown links, noting which ticket each went to.
+5. Mark **all fetched unread messages** as read — not just the important ones. The point is to clear the inbox.
+
+## Ticket creation
+
+Tickets live in `~/Documents/Development/todo` (Markdown + frontmatter, one file per task under `tasks/`). Before writing, read that repo's `CLAUDE.md` and follow it — the schema, `templates/task.md`, and the rules for 対応案, 起票時の下ごしらえ, AI起票, and the トリアージ calendar step are defined there, not here. In short:
+
+- Message needs action and no ticket covers it → create `tasks/<タスク名>.md` with `status: inbox`, 対応案, an empty `## AIへの指示`, the key facts (dates, amounts, deadlines) already extracted, and **always** the source Gmail URL (`https://mail.google.com/mail/u/0/#all/<message_id>`) at the top of メモ
+- Message relates to an existing ticket (grep `tasks/` for the service or sender) → append the new facts together with **their source Gmail URL** to that ticket's メモ instead
+- Ticket has `due` → add an all-day event `【期限】<タスク名>` to Google Calendar
+- Security alerts that look like the user's own routine logins and messages needing no action → no ticket
+- Newsletters / promotional senders (not transaction notices like card usage, banks, brokers, delivery) → collect the senders seen in this run and add them as unsubscribe candidates: append to the open 購読解除 ticket (`grep -l 購読解除 tasks/*.md`, status not done/dropped) or create one. Per sender list name, domain, count, how to unsubscribe (List-Unsubscribe / footer link / site settings), the source Gmail URL, and the account. Never click unsubscribe links; set the ticket to `review` + `assignee: me`
+- Spam / phishing suspects → add to an open 迷惑メール ticket (create one if none) with sender, reason, account, and source Gmail URL. 対応案 should offer "AI reports them as spam (after the ticket is moved to ai_doing)" vs "leave as is". Do not mark as spam during the triage itself
+- Commit in the todo repo per its Git rules (`add: <タスク名>` / `update: <タスク名>`)
+
+For accounts other than main (see `scripts/gws-account.sh list`), build the Gmail URL as `https://mail.google.com/mail/?authuser=<email>#all/<message_id>` so it opens in the right account, and note the account alias in the ticket.
+
+If the todo repo does not exist, skip this step and only report.
+
+This skill covers Gmail only. For the full triage (archive, `ai_doing` processing, GitHub notifications, calendar invites), ask "トリアージして" inside the todo repo.
 
 ## Importance judgment
 
