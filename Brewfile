@@ -183,6 +183,8 @@ cask "minecraft"
 cask "notion"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Remote desktop
+cask "parsec"
 # Collaboration platform for API development
 cask "postman"
 # Control your tools with a few keystrokes
