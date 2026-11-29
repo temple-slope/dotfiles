@@ -63,10 +63,19 @@
             ]
           },
           {
-            "description": "Control + a を押したときに、英数キーも送信する（tmux用）",
+            "description": "Control + a を押したときに、ひらがな入力中なら英数キーも送信する（herdr/tmux の prefix 用。英字入力中に英数キーを送ると WezTerm が ctrl+p としてペインに送り、シェル履歴が戻るため条件付きにしている）",
             "manipulators": [
               {
                 "type": "basic",
+                "conditions": [
+                  {
+                    "input_sources": [
+                      { "input_source_id": "^com\\.google\\.inputmethod\\.Japanese\\.base$" },
+                      { "input_source_id": "^com\\.apple\\.inputmethod\\.Kotoeri\\.RomajiTyping\\.Japanese$" }
+                    ],
+                    "type": "input_source_if"
+                  }
+                ],
                 "from": {
                   "key_code": "a",
                   "modifiers": {
