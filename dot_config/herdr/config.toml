@@ -10,9 +10,9 @@ onboarding = false
 prefix = ["ctrl+b", "ctrl+a"]
 
 # --- ペイン ---
-# 分割: - / " で上下、_ / % で左右
+# 分割: - / " で上下（左右分割は割り当てなし）
 split_horizontal = ["prefix+minus", 'prefix+"']
-split_vertical = ["prefix+_", "prefix+%"]
+split_vertical = ""
 # 移動: h/j/k/l と矢印、; で直前のペイン、o で次のペイン
 focus_pane_left = ["prefix+h", "prefix+left"]
 focus_pane_down = ["prefix+j", "prefix+down"]
