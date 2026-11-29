@@ -20,9 +20,10 @@ preedit = "full"
 conversion = "full"
 
 [[character_form_rules]]
+# アルファベットは常に半角
 group = "A"
-preedit = "full"
-conversion = "last"
+preedit = "half"
+conversion = "half"
 
 [[character_form_rules]]
 # 数字は常に半角

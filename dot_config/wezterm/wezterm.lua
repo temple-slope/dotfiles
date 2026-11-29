@@ -10,6 +10,8 @@ config.adjust_window_size_when_changing_font_size = false
 
 -- 日本語入力の安定化（IMEを有効化）
 config.use_ime = true
+-- Ctrl 付きキーも IME に渡す（既定は SHIFT のみ。Google日本語入力の Ctrl+; などを効かせる）
+config.macos_forward_to_ime_modifier_mask = "SHIFT|CTRL"
 
 -- ベル: 音は鳴らさず、カーソルを軽くフェードさせる
 config.audible_bell = "Disabled"
