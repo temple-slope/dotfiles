@@ -121,5 +121,7 @@
   "markdown-pdf.displayHeaderFooter": false,
   "markdown-pdf.printBackground": true,
   "window.autoDetectColorScheme": false,
-  "explorer.confirmPasteNative": false
+  "explorer.confirmPasteNative": false,
+  "mermaidChart.preCommitSync.enabled": false,
+  "mermaidChart.createDiagramFromStage.enabled": false
 }
