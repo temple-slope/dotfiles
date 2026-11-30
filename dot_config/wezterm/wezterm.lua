@@ -96,6 +96,11 @@ config.keys = {
   { key = 'f', mods = 'CMD', action = wezterm.action.SendKey { key = 'f', mods = 'CTRL|ALT' } },
   { key = '/', mods = 'CMD', action = wezterm.action.SendKey { key = '/', mods = 'CTRL|ALT' } },
   { key = 'w', mods = 'CMD', action = wezterm.action.SendKey { key = 'w', mods = 'CTRL|ALT' } },
+  -- コピー系: Cmd+Opt+Shift+G(GitHub permalink) / F(絶対パス) / C(相対パス) / L(@パス:行)
+  { key = 'g', mods = 'CMD|ALT|SHIFT', action = wezterm.action.SendKey { key = 'g', mods = 'CTRL|ALT' } },
+  { key = 'f', mods = 'CMD|ALT|SHIFT', action = wezterm.action.SendKey { key = 'y', mods = 'CTRL|ALT' } },
+  { key = 'c', mods = 'CMD|ALT|SHIFT', action = wezterm.action.SendKey { key = 'r', mods = 'CTRL|ALT' } },
+  { key = 'l', mods = 'CMD|ALT|SHIFT', action = wezterm.action.SendKey { key = 'n', mods = 'CTRL|ALT' } },
   -- Ctrl+Shift+H/L をバッファ前後移動（Neovim 側で <C-A-h>/<C-A-l> として受信）
   { key = 'h', mods = 'CTRL|SHIFT', action = wezterm.action.SendKey { key = 'h', mods = 'CTRL|ALT' } },
   { key = 'l', mods = 'CTRL|SHIFT', action = wezterm.action.SendKey { key = 'l', mods = 'CTRL|ALT' } },

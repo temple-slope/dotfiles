@@ -42,6 +42,32 @@ vim.keymap.set({ "n", "v" }, "<leader>gy", function()
   })
 end, { desc = "Copy GitHub permalink" })
 
+-- Cursor と同じ: Cmd+Opt+Shift+G → GitHub permalink（<C-A-g>）
+vim.keymap.set({ "n", "v" }, "<C-A-g>", "<leader>gy", { desc = "Copy GitHub permalink (Cmd+Opt+Shift+G)", remap = true })
+
+-- Cmd+Opt+Shift+F → 絶対パス（<C-A-y>）
+vim.keymap.set("n", "<C-A-y>", "<leader>yP", { desc = "Copy absolute file path (Cmd+Opt+Shift+F)", remap = true })
+
+-- Cmd+Opt+Shift+C → 相対パス（<C-A-r>）
+vim.keymap.set("n", "<C-A-r>", "<leader>yp", { desc = "Copy relative file path (Cmd+Opt+Shift+C)", remap = true })
+
+-- Cursor の copy-path-line と同じ形式: Cmd+Opt+Shift+L → @相対パス:行 / @相対パス:開始-終了（<C-A-n>）
+vim.keymap.set({ "n", "v" }, "<C-A-n>", function()
+  local s, e = vim.fn.line("."), vim.fn.line("v")
+  if s > e then
+    s, e = e, s
+  end
+  local result = "@" .. vim.fn.fnamemodify(vim.fn.expand("%"), ":~:.") .. ":" .. s
+  if s ~= e then
+    result = result .. "-" .. e
+  end
+  vim.fn.setreg("+", result)
+  if vim.fn.mode():match("[vV\22]") then
+    vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+  end
+  vim.notify("Copied: " .. result)
+end, { desc = "Copy @path:line (Cmd+Opt+Shift+L)" })
+
 -- VSCode 風: Cmd+P → ファイル検索（WezTerm 経由で <C-A-p> として受信）
 vim.keymap.set({ "n", "i" }, "<C-A-p>", function()
   Snacks.picker.files()
