@@ -15,3 +15,6 @@ vim.g.clipboard = {
     ["*"] = "pbpaste",
   },
 }
+
+-- LazyVim は markdown/text で spell を有効にする。cjk を足して日本語をスペルチェック対象外にする（英単語のチェックは残す）。
+vim.opt.spelllang = { "en", "cjk" }
