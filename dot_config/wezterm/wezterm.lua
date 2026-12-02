@@ -94,6 +94,7 @@ config.keys = {
   { key = 'p', mods = 'CMD', action = wezterm.action.SendKey { key = 'p', mods = 'CTRL|ALT' } },
   { key = 'p', mods = 'CMD|SHIFT', action = wezterm.action.SendKey { key = 'c', mods = 'CTRL|ALT' } },
   { key = 'f', mods = 'CMD', action = wezterm.action.SendKey { key = 'f', mods = 'CTRL|ALT' } },
+  { key = 'o', mods = 'CMD', action = wezterm.action.SendKey { key = 'o', mods = 'CTRL|ALT' } },
   { key = '/', mods = 'CMD', action = wezterm.action.SendKey { key = '/', mods = 'CTRL|ALT' } },
   { key = 'w', mods = 'CMD', action = wezterm.action.SendKey { key = 'w', mods = 'CTRL|ALT' } },
   -- コピー系: Cmd+Opt+Shift+G(GitHub permalink) / F(絶対パス) / C(相対パス) / L(@パス:行)
