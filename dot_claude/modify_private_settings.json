@@ -6,4 +6,8 @@
 {{- else -}}
 {{-   $base = includeTemplate "claude-settings-defaults.json" | fromJson -}}
 {{- end -}}
-{{ mergeOverwrite $base $managed | toPrettyJson }}
+{{- /* managed キーはトップレベルごと置換する（深いマージだとソースから消したサブキーが残るため） */ -}}
+{{- range $k, $v := $managed -}}
+{{-   $_ := set $base $k $v -}}
+{{- end -}}
+{{ $base | toPrettyJson }}

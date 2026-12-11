@@ -102,7 +102,7 @@ chezmoi で管理しているファイル:
 - **cz-sync（chezmoi re-add）ではソースに同期されない**（modify_ 管理ファイルは re-add がスキップする）。編集は必ずソース側で行う
 - **managed キー**（`permissions` / `hooks` / `env` / `statusLine` / `sandbox` / `language` / `cleanupPeriodDays`）の恒久変更は `.chezmoitemplates/claude-settings.json` を編集して `chezmoi apply`
 - **揮発キー**（`enabledPlugins` / `extraKnownMarketplaces` / `agentPushNotifEnabled` / `alwaysThinkingEnabled` / `voiceEnabled` / `voice` / `skipDangerousModePermissionPrompt` / `skipAutoPermissionPrompt` の8キー）は各マシンの実行時値が尊重される。新規マシン向けの初期値は `.chezmoitemplates/claude-settings-defaults.json` を編集
-- 実行時に「常に許可」で増えた `permissions.allow` は `chezmoi apply` で消える（mergeOverwrite は配列を置換する）。恒久化するには `.chezmoitemplates/claude-settings.json` に手で追記する
+- 実行時に「常に許可」で増えた `permissions.allow` は `chezmoi apply` で消える（managed キーはトップレベルごと置換される。ソースから消したサブキーもターゲットから消える）。恒久化するには `.chezmoitemplates/claude-settings.json` に手で追記する
 
 ### Codex 設定 (dot_codex/)
 
