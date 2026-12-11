@@ -54,6 +54,7 @@ Tickets live in `~/Documents/Development/todo` (Markdown + frontmatter, one file
 
 - Message needs action and no ticket covers it → create `tasks/<タスク名>.md` with `status: inbox`, 対応案, an empty `## AIへの指示`, the key facts (dates, amounts, deadlines) already extracted, and **always** the source Gmail URL (`https://mail.google.com/mail/u/0/#all/<message_id>`) at the top of メモ
 - Message relates to an existing ticket (grep `tasks/` for the service or sender) → append the new facts together with **their source Gmail URL** to that ticket's メモ instead
+- Keep ticket text terse: one fact per line, conclusions only, no narration. Put long extracts (mail body summaries, raw lists, background) inside `<details><summary>詳細</summary> ... </details>` in メモ, leaving the source URL and key facts visible
 - Ticket has `due` → add an all-day event `【期限】<タスク名>` to Google Calendar
 - Security alerts that look like the user's own routine logins and messages needing no action → no ticket
 - Newsletters / promotional senders (not transaction notices like card usage, banks, brokers, delivery) → collect the senders seen in this run and add them as unsubscribe candidates: append to the open 購読解除 ticket (`grep -l 購読解除 tasks/*.md`, status not done/dropped) or create one. Per sender list name, domain, count, how to unsubscribe (List-Unsubscribe / footer link / site settings), the source Gmail URL, and the account. Never click unsubscribe links; set the ticket to `review` + `assignee: me`
