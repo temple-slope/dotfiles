@@ -176,6 +176,8 @@ pane_history = true
 # prefix 中に ABC へ切り替える機能は使わない: 戻すときに入力ソースを直接選ぶため Google日本語入力が英字モードのまま戻らない。
 # 代わりに Karabiner が prefix で英数キー（Google の英数）を送り、prefix 後は英字のままにする
 switch_ascii_input_source_in_prefix = false
+# ペイン内の画像（Kitty graphics protocol）を外側の端末へ描画する。nvim の snacks.image で Mermaid 等を表示するため
+kitty_graphics = true
 
 # spaces 欄: 記号の横に状態名（working / idle など）を薄く出す
 [ui.sidebar.spaces]

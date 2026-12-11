@@ -62,6 +62,8 @@ brew "herdr"
 brew "htop"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Tools and libraries to manipulate images in many formats
+brew "imagemagick"
 # Lazier way to manage everything docker
 brew "lazydocker"
 # Simple terminal UI for git commands
@@ -74,6 +76,8 @@ brew "luacheck"
 brew "macmon"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
+# CLI for Mermaid library
+brew "mermaid-cli"
 # Media player based on MPlayer and mplayer2
 brew "mpv"
 # NCurses Disk Usage
