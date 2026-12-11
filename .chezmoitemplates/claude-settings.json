@@ -50,27 +50,27 @@
       "Read(**/.env.staging)",
       "Read(**/.env.test)",
       "Read(**/.env.secret*)",
+      "Read(**/.env.chezmoi)",
+      "Read(**/.env.zsh)",
       "Read(~/.ssh/id_*)",
       "Read(~/.aws/credentials)",
       "Read(~/.claude/.credentials.json)",
+      "Read(~/.codex/auth.json)",
       "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.config/gws/client_secret.json)",
+      "Read(~/.gws-profiles/**)",
+      "Read(~/.docker/config.json)",
       "Bash(sudo:*)",
       "Bash(rm -rf:*)"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push -f:*)"
     ],
     "defaultMode": "auto"
   },
   "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/notify-stop.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
     "Notification": [
       {
         "matcher": "permission_prompt",
@@ -101,17 +101,6 @@
             "type": "command",
             "command": "~/.claude/hooks/herdr-agent-state.sh session",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/export-session.sh",
-            "timeout": 30
           }
         ]
       }
