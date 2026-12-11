@@ -19,7 +19,9 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-eval "$(sheldon source)"
+# --quiet: plugins.toml 変更後の再ロック時に出る進捗（LOADED / CHECKED / LOCKED）を抑止する
+# instant prompt の preamble 以降に端末へ出力すると p10k が警告を出すため。エラーは抑止されない
+eval "$(sheldon --quiet source)"
 
 # Load Zsh configuration files from ~/.config/zsh
 # All personal Zsh settings (env, alias, functions, plugins) are organized there.
