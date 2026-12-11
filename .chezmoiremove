@@ -1,5 +1,4 @@
 .claude/hooks/export-session.sh
 .claude/hooks/notify.sh
 .claude/hooks/notify-stop.sh
-.colima
 .config/zsh/theme.zsh
