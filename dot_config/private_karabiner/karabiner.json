@@ -60,6 +60,38 @@
             ]
           },
           {
+            "description": "左コマンドキーを単独で押したら英数・かなをトグルする（ひらがな入力中なら英数キー、それ以外ならかなキー。他のキーと組み合わせたときは通常のコマンドキーとして動く）",
+            "manipulators": [
+              {
+                "conditions": [
+                  {
+                    "input_sources": [
+                      { "input_source_id": "^com\\.google\\.inputmethod\\.Japanese\\.base$" },
+                      { "input_source_id": "^com\\.apple\\.inputmethod\\.Kotoeri\\.RomajiTyping\\.Japanese$" }
+                    ],
+                    "type": "input_source_if"
+                  }
+                ],
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "key_code": "left_command" }],
+                "to_if_alone": [{ "key_code": "japanese_eisuu" }],
+                "type": "basic"
+              },
+              {
+                "from": {
+                  "key_code": "left_command",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "key_code": "left_command" }],
+                "to_if_alone": [{ "key_code": "japanese_kana" }],
+                "type": "basic"
+              }
+            ]
+          },
+          {
             "description": "Caps Lock to Control",
             "manipulators": [
               {
