@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  colima をログイン時に起動する。
+  brew services の plist には環境変数を足せず、XDG_CONFIG_HOME が渡らないため ~/.colima が使われてしまう。
+  シェル（env.zsh）と同じ XDG_CONFIG_HOME を渡し、保存先を ~/.config/colima に揃える。
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kazumaterasaka.colima</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/opt/colima/bin/colima</string>
+    <string>start</string>
+    <string>-f</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>XDG_CONFIG_HOME</key>
+    <string>{{ .chezmoi.homeDir }}/.config</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <true/>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>{{ .chezmoi.homeDir }}</string>
+  <key>StandardOutPath</key>
+  <string>/opt/homebrew/var/log/colima.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/homebrew/var/log/colima.log</string>
+</dict>
+</plist>

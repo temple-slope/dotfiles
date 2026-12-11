@@ -13,7 +13,7 @@ brew "btop"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 # Container runtimes on MacOS (and Linux) with minimal setup
-brew "colima", restart_service: :changed
+brew "colima"
 # GNU data recovery tool
 brew "ddrescue"
 # Pack, ship and run any application as a lightweight container

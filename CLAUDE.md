@@ -44,7 +44,7 @@ git ls-files '*.sh' '*.sh.tmpl' | xargs -r shellcheck --severity=warning
 - `Brewfile` - `brew bundle` で管理する Homebrew パッケージ
 - `.chezmoidata.toml` - テンプレート共有データ（`ai.*`: Codex の trusted プロジェクト・プラグイン・env）
 - `.chezmoiexternal.toml` - 外部リポジトリ取得（gpakosz/.tmux など）
-- `run_once_*` / `run_onchange_*` - セットアップスクリプト（`install-packages`: Brewfile の変更時に `brew bundle`、`setup_macos`: macOS 設定、`setup_local`: `local.zsh` 生成、`setup_power`: 電源管理）
+- `run_once_*` / `run_onchange_*` - セットアップスクリプト（`install-packages`: Brewfile の変更時に `brew bundle`、`setup_macos`: macOS 設定、`setup_local`: `local.zsh` 生成、`setup_power`: 電源管理、`colima-agent`: colima を自前の LaunchAgent で起動。brew services は `XDG_CONFIG_HOME` を渡せず `~/.colima` を使ってしまうため使わない）
 - `.google-ime/` - Google日本語入力の設定（`config.toml`）とユーザー辞書（`user_dictionary.tsv`、git 管理外）。`run_onchange_after_google-ime.sh.tmpl` が `google_ime.py` で protobuf DB に反映する
 - `dot_config/ai-usage/` - AI のレート制限使用量を herdr のタブバー右端に表示する（`ai_usage.py`。Claude は statusline.py が `record` で push、Codex はセッションログを pull。AI の追加は `ADAPTERS` と `config.json` に 1 つずつ足す）
 - `AGENTS.md` - `CLAUDE.md` へのシンボリックリンク（Codex 等向け）

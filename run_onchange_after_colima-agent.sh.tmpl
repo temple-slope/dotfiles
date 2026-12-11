@@ -1,0 +1,54 @@
+#!/bin/bash
+# colima を自前の LaunchAgent（~/Library/LaunchAgents/com.kazumaterasaka.colima.plist）で起動し直す。
+# brew services 管理から切り替え、旧保存先 ~/.colima が残っていれば ~/.config/colima へ移す。
+# 以下のハッシュが変わったときだけ実行される:
+# plist: {{ include "Library/LaunchAgents/com.kazumaterasaka.colima.plist.tmpl" | sha256sum }}
+
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:$PATH"
+export XDG_CONFIG_HOME="$HOME/.config"
+
+label="com.kazumaterasaka.colima"
+plist="$HOME/Library/LaunchAgents/$label.plist"
+domain="gui/$(id -u)"
+old_home="$HOME/.colima"
+new_home="$XDG_CONFIG_HOME/colima"
+
+if ! command -v colima >/dev/null; then
+  echo "colima not found. Skipping."
+  exit 0
+fi
+
+# VM のプロセス（limactl）が残っている間は保存先を動かせない
+wait_for_vm_exit() {
+  for _ in $(seq 1 60); do
+    pgrep -f "colima/_lima/|\.colima/_lima/" >/dev/null || return 0
+    sleep 2
+  done
+  echo "colima の VM が停止しません。手動で確認してください。" >&2
+  return 1
+}
+
+# 既存の起動経路を止める（brew services / 旧バージョンの自前エージェント）
+if [ -e "$HOME/Library/LaunchAgents/sh.brew.colima.plist" ]; then
+  brew services stop colima
+fi
+launchctl bootout "$domain/$label" 2>/dev/null || true
+colima stop 2>/dev/null || true
+wait_for_vm_exit
+
+if [ -d "$old_home" ]; then
+  if [ -e "$new_home" ]; then
+    echo "$old_home と $new_home の両方があります。どちらを使うか手動で整理してください。" >&2
+    exit 1
+  fi
+  mkdir -p "$XDG_CONFIG_HOME"
+  mv "$old_home" "$new_home"
+  # 旧パスを指したまま残ったディスクのロックを外す
+  if [ -d "$new_home/_lima/_disks" ]; then
+    find "$new_home/_lima/_disks" -name in_use_by -type l ! -exec test -e {} \; -delete
+  fi
+fi
+
+launchctl bootstrap "$domain" "$plist"
