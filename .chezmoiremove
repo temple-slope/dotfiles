@@ -1,4 +1,7 @@
 .claude/hooks/export-session.sh
 .claude/hooks/notify.sh
 .claude/hooks/notify-stop.sh
+.claude/hooks/notify-common.sh
+.claude/hooks/notify-idle.sh
+.claude/hooks/notify-permission.sh
 .config/zsh/theme.zsh

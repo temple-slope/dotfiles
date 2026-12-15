@@ -170,6 +170,10 @@ tab_bar_right = [
 ]
 tab_bar_right_separator = " ┃ "
 
+[ui.toast]
+# 入力待ち・完了を macOS の通知センターに出す（Claude Code の Notification フック + terminal-notifier の代わり）
+delivery = "system"
+
 [experimental]
 # tmux-resurrect / continuum 相当: サーバー再起動後もペインの画面履歴を復元する
 pane_history = true
