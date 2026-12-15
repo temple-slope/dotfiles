@@ -1,11 +1,11 @@
 ---
 name: agent-browser
-description: 【非推奨】agent-browser CLI によるブラウザ自動化。通常は chrome-devtools MCP を使い、このスキルはユーザーが agent-browser を明示指定した場合のみ使用する。
+description: 【非推奨】agent-browser CLI によるブラウザ自動化。通常は Claude in Chrome を使い、このスキルはユーザーが agent-browser を明示指定した場合のみ使用する。
 ---
 
 # agent-browser によるブラウザ自動化
 
-> **非推奨**: ブラウザ操作の既定は chrome-devtools MCP（`/chrome-devtools-mcp:chrome-devtools`）。
+> **非推奨**: ブラウザ操作の既定は Claude in Chrome（`/claude-in-chrome`）。
 > このスキルはユーザーが `agent-browser` を明示的に指定した場合のみ使用する。
 
 ## 前提条件
