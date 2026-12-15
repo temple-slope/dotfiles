@@ -1,5 +1,18 @@
 {
   "cleanupPeriodDays": 14,
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Gmail" },
+    { "serverName": "claude.ai Google Calendar" },
+    { "serverName": "claude.ai Google Drive" },
+    { "serverName": "claude.ai Google Docs" },
+    { "serverName": "claude.ai Google Sheets" },
+    { "serverName": "claude.ai Google Slides" },
+    { "serverName": "claude.ai Canva" },
+    { "serverName": "claude.ai Trivago" },
+    { "serverName": "claude.ai Mermaid Chart" },
+    { "serverName": "claude.ai Cloudflare Developer Platform" },
+    { "serverName": "claude.ai Slack" }
+  ],
   "env": {
     "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
