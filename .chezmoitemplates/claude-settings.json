@@ -60,8 +60,7 @@
       "Read(~/.config/gws/client_secret.json)",
       "Read(~/.gws-profiles/**)",
       "Read(~/.docker/config.json)",
-      "Bash(sudo:*)",
-      "Bash(rm -rf:*)"
+      "Bash(sudo:*)"
     ],
     "ask": [
       "Bash(git push --force:*)",
@@ -90,6 +89,11 @@
           {
             "type": "command",
             "command": "rtk hook claude"
+          },
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/guard-delete.py",
+            "timeout": 10
           }
         ]
       }
@@ -99,23 +103,5 @@
     "type": "command",
     "command": "python3 ~/.claude/statusline.py",
     "padding": 2
-  },
-  "sandbox": {
-    "network": {
-      "allowedDomains": [
-        "oauth2.googleapis.com",
-        "www.googleapis.com"
-      ]
-    },
-    "filesystem": {
-      "allowWrite": [
-        "~/.config/chezmoi/",
-        "~/.config/zsh/",
-        "~/.claude/"
-      ]
-    },
-    "allowUnixSockets": [
-      "~/.ssh/control-*"
-    ]
   }
 }
