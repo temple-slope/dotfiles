@@ -6,3 +6,13 @@
 .claude/hooks/notify-permission.sh
 .config/zsh/theme.zsh
 .claude/skills/agent-browser
+.claude/skills/review
+.claude/skills/security
+.claude/skills/screening
+.claude/skills/frontend-design
+.claude/skills/image-prompt-optimizer
+.claude/skills/x-account-watch
+.claude/skills/x-research
+.claude/skills/x-signal-backfill
+.claude/skills/x-signal-flow
+.claude/skills/x-tweet-fetch
