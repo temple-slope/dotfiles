@@ -122,7 +122,6 @@
     "command": "python3 ~/.claude/statusline.py",
     "padding": 2
   },
-  "language": "日本語",
   "sandbox": {
     "network": {
       "allowedDomains": [

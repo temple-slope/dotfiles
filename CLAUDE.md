@@ -101,9 +101,10 @@ chezmoi で管理しているファイル:
 `~/.claude/settings.json` は `dot_claude/modify_private_settings.json`（`chezmoi:modify-template`）で生成する。Claude Code が実行時に書き込む揮発キーとソース管理キーを分離しているため、通常の静的コピーとは運用が異なる:
 
 - **cz-sync（chezmoi re-add）ではソースに同期されない**（modify_ 管理ファイルは re-add がスキップする）。編集は必ずソース側で行う
-- **managed キー**（`permissions` / `hooks` / `env` / `statusLine` / `sandbox` / `language` / `cleanupPeriodDays`）の恒久変更は `.chezmoitemplates/claude-settings.json` を編集して `chezmoi apply`
+- **managed キー**（`permissions` / `hooks` / `env` / `statusLine` / `sandbox` / `cleanupPeriodDays`）の恒久変更は `.chezmoitemplates/claude-settings.json` を編集して `chezmoi apply`
 - **揮発キー**（`enabledPlugins` / `extraKnownMarketplaces` / `agentPushNotifEnabled` / `alwaysThinkingEnabled` / `voiceEnabled` / `voice` / `skipDangerousModePermissionPrompt` / `skipAutoPermissionPrompt` の8キー）は各マシンの実行時値が尊重される。新規マシン向けの初期値は `.chezmoitemplates/claude-settings-defaults.json` を編集
 - 実行時に「常に許可」で増えた `permissions.allow` は `chezmoi apply` で消える（managed キーはトップレベルごと置換される。ソースから消したサブキーもターゲットから消える）。恒久化するには `.chezmoitemplates/claude-settings.json` に手で追記する
+- managed からトップレベルキーごと外すときは、`dot_claude/modify_private_settings.json` の削除キー一覧にも足す（テンプレートから消すだけではターゲットに残る。例: `language`）
 
 ### Codex 設定 (dot_codex/)
 
@@ -130,6 +131,7 @@ GitHub Actions が PR と main への push に対して以下の Lint を実行�
 - **JSON Validate** - `.json` ファイルの構文検証
 - **Lua Check** - `.lua` ファイルの静的解析
 - **YAML Lint** - `.yml` / `.yaml` ファイルの構文チェック
+- **Claude App Sync** - `dot_claude/CLAUDE.md` だけが変わり `.claude-app/preferences.md` が変わっていないとき警告を出す（失敗にはしない）
 - **chezmoi** - 全 `.tmpl` ファイルのテンプレートレンダリング検証（ダミー `.env.chezmoi` を使用）と、`modify_` ファイルを空ターゲットに対して描画した出力の JSON/TOML 構文検証
 
 ## 機密データ

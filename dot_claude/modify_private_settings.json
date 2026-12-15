@@ -10,4 +10,8 @@
 {{- range $k, $v := $managed -}}
 {{-   $_ := set $base $k $v -}}
 {{- end -}}
+{{- /* managed から外したキー。テンプレートから消すだけではターゲットに残るので明示的に消す */ -}}
+{{- range $k := list "language" -}}
+{{-   $_ := unset $base $k -}}
+{{- end -}}
 {{ $base | toPrettyJson }}

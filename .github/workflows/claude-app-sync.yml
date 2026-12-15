@@ -1,0 +1,32 @@
+name: Claude App Sync
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  claude-app-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Warn when CLAUDE.md changed without the app preferences
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # 新規ブランチの push などで比較元が無いときは直前のコミットと比べる
+          if ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || true)"
+          fi
+          [ -n "$BASE" ] || exit 0
+          changed="$(git diff --name-only "$BASE" HEAD)"
+          if grep -qx 'dot_claude/CLAUDE.md' <<<"$changed" &&
+            ! grep -qx '.claude-app/preferences.md' <<<"$changed"; then
+            echo "::warning file=dot_claude/CLAUDE.md::dot_claude/CLAUDE.md が変更されましたが .claude-app/preferences.md は変更されていません。claude.ai / Cowork 側にも反映が必要か確認してください。"
+          fi
