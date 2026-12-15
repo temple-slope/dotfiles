@@ -1,0 +1,19 @@
+#!/bin/bash
+# git-autopush の LaunchAgent（~/Library/LaunchAgents/com.kazumaterasaka.git-autopush.plist）を読み込み直す。
+# 以下のハッシュが変わったときだけ実行される:
+# plist: {{ include "Library/LaunchAgents/com.kazumaterasaka.git-autopush.plist.tmpl" | sha256sum }}
+
+set -euo pipefail
+
+label="com.kazumaterasaka.git-autopush"
+plist="$HOME/Library/LaunchAgents/$label.plist"
+domain="gui/$(id -u)"
+
+launchctl bootout "$domain/$label" 2>/dev/null || true
+# bootout は非同期で、外れきる前に bootstrap すると "Bootstrap failed: 5" になる
+for _ in $(seq 1 30); do
+  launchctl print "$domain/$label" >/dev/null 2>&1 || break
+  sleep 1
+done
+
+launchctl bootstrap "$domain" "$plist"
