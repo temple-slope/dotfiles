@@ -12,7 +12,6 @@
       "Bash(which:*)",
       "Bash(pwd)",
       "Bash(tree:*)",
-      "Bash(tmux:*)",
       "Bash(make:*)",
       "Bash(touch:*)",
       "Bash(diff:*)",
@@ -36,7 +35,6 @@
       "Bash(npm -v)",
       "WebSearch",
       "WebFetch(domain:github.com)",
-      "WebFetch(domain:qiita.com)",
       "Read",
       "Glob",
       "Grep"
