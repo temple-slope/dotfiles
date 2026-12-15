@@ -5,3 +5,4 @@
 .claude/hooks/notify-idle.sh
 .claude/hooks/notify-permission.sh
 .config/zsh/theme.zsh
+.claude/skills/agent-browser
