@@ -25,6 +25,8 @@ alias dc="docker compose"
 alias lzd="lazydocker"
 alias cz="chezmoi"
 alias cz-sync='chezmoi re-add'
+# claude: Claude in Chrome を常に有効にして起動する（claude-skip 系もこのエイリアス経由で --chrome が付く）
+alias claude='claude --chrome'
 alias claude-skip='claude --dangerously-skip-permissions'
 alias codex-skip='codex --dangerously-bypass-approvals-and-sandbox'
 alias claude-skip-discord='claude --dangerously-skip-permissions --channels plugin:discord@claude-plugins-official'
