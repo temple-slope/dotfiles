@@ -132,8 +132,6 @@ brew "yazi"
 brew "yq"
 # CLI app to manage your Apple Notes and Apple reminders
 brew "antoniorodr/memo/memo"
-# Go client and CLI for the Google Places API (New)
-brew "openclaw/tap/goplaces"
 # WhatsApp CLI built on whatsmeow
 brew "openclaw/tap/wacli"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
@@ -149,6 +147,8 @@ brew "steipete/tap/remindctl"
 # Command-line ElevenLabs TTS with mac-style flags
 brew "steipete/tap/sag"
 brew "yakitrak/yakitrak/notesmd-cli", link: false, trusted: true
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
 # Uninstaller and cleaning assistant
@@ -163,8 +163,6 @@ cask "claude-code@latest"
 cask "codex"
 # OpenAI's Codex desktop app for managing coding agents
 cask "codex-app"
-# Write, edit, and chat about your code with AI
-cask "cursor"
 cask "font-hackgen-nerd"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
@@ -174,7 +172,8 @@ cask "google-chrome"
 cask "google-drive"
 # Japanese input software
 cask "google-japanese-ime"
-cask "openclaw/tap/goplaces", trusted: true
+# Write, edit, and chat about your code with AI
+cask "grok-build-app"
 # Speech to text application
 cask "handy"
 # Terminal emulator as alternative to Apple's Terminal app
@@ -197,10 +196,8 @@ cask "raycast"
 cask "slack"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
-# Messaging app with a focus on speed and security
-cask "telegram"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
-cask "wezterm"
+cask "wezterm@nightly"
 # Auth-enabled curl-like CLI for the X API
 cask "xdevplatform/tap/xurl"
 # Video communication and virtual meeting platform
