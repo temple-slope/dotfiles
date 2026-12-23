@@ -104,7 +104,7 @@ SSH 認証とコミット署名に 1Password SSH エージェントを使用す�
 | `env.zsh`       | 環境変数 + `.env.zsh` からシークレット読み込み |
 | `functions.zsh` | カスタム関数                               |
 | `init.zsh`      | 履歴設定、VSCode 統合                      |
-| `path.zsh`      | PATH 追加（scripts, python, antigravity）  |
+| `path.zsh`      | PATH 追加（scripts, python）              |
 | `local.zsh`     | マシン固有の設定（chezmoi 管理外）         |
 
 ### プラグイン管理

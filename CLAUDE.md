@@ -61,7 +61,7 @@ git ls-files '*.sh' '*.sh.tmpl' | xargs -r shellcheck --severity=warning
 - `functions.zsh` - カスタム関数
 - `fzf.zsh` - VSCode 風の fzf 検索ウィジェット（Cmd+P: ファイル名 / Cmd+F: ファイル内 / Cmd+O: ディレクトリ移動。WezTerm が Ctrl+Alt+P / F / O として送る）
 - `init.zsh` - 履歴設定、VSCode 統合
-- `path.zsh` - PATH 追加（scripts, Homebrew python の unversioned コマンド, antigravity）
+- `path.zsh` - PATH 追加（scripts, Homebrew python の unversioned コマンド）
 - `local.zsh` - マシン固有の設定（chezmoi 管理外。メールアドレス等の個人情報もここに置く。例: `GOOGLE_DRIVE_ACCOUNT`）
 
 ### プラグイン管理
