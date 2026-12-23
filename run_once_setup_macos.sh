@@ -23,6 +23,8 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool
 # InitialKeyRepeat: 10 = 150ms, KeyRepeat: 1 = 15ms
 defaults write -g InitialKeyRepeat -int 10
 defaults write -g KeyRepeat -int 1
+# Show only the icon (hide input source name) in the menu bar input menu
+defaults write com.apple.menuextra.textinput ModeNameVisible -bool false
 
 # --- Finder ---
 # Show hidden files
