@@ -30,13 +30,28 @@ wait_for_vm_exit() {
   return 1
 }
 
+# bootout は非同期で、プロセスが終了しきる前に bootstrap すると "Bootstrap failed: 5" になる
+wait_for_agent_unload() {
+  for _ in $(seq 1 60); do
+    launchctl print "$domain/$label" >/dev/null 2>&1 || return 0
+    sleep 1
+  done
+  echo "$label が launchd から外れません。手動で確認してください。" >&2
+  return 1
+}
+
 # 既存の起動経路を止める（brew services / 旧バージョンの自前エージェント）
-if [ -e "$HOME/Library/LaunchAgents/sh.brew.colima.plist" ]; then
-  brew services stop colima
-fi
+# Homebrew の plist 名は sh.brew.*（現行）と homebrew.mxcl.*（旧）の両方がありうる
+for brew_label in sh.brew.colima homebrew.mxcl.colima; do
+  if [ -e "$HOME/Library/LaunchAgents/$brew_label.plist" ]; then
+    brew services stop colima
+    break
+  fi
+done
 launchctl bootout "$domain/$label" 2>/dev/null || true
 colima stop 2>/dev/null || true
 wait_for_vm_exit
+wait_for_agent_unload
 
 if [ -d "$old_home" ]; then
   if [ -e "$new_home" ]; then
